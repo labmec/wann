@@ -110,7 +110,7 @@
                         "name": "point_heel",
                         "matid": 21,
                         "type": 1,
-                        "value": -0.00184
+                        "value": 0.00284
                     },
                     {
                         "name": "point_toe",
@@ -139,7 +139,7 @@
         "layers": 2,
         "hyz_div": 3,
         "shape": {
-            "type": "rectangle",
+            "type": "capsule_shape",
             "length": 400.0,
             "width": 140.0
         },

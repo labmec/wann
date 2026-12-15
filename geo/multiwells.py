@@ -1115,7 +1115,7 @@ class GmsH:
 if __name__ == "__main__":
     
     correntpath = Path.Path(__file__).parent.parent / "input/"
-    jsonfile = correntpath / "mickeyWell.json"
+    jsonfile = correntpath / "testwellbore 2.json"
 
     msh = GmsH(jsonfile)
     name = "JSON"

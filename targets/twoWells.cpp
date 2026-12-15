@@ -11,7 +11,7 @@
 int main(int argc, char *argv[]) {
 
   // std::string jsonfile = "testwellbore 2.json";
-  std::string jsonfile = "mickeyWell.json";
+  std::string jsonfile = "testwellbore 2.json";
 
   if (argc > 2) {
     std::cout << argv[0] << " being called with too many arguments." << std::endl;

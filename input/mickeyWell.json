@@ -109,7 +109,7 @@
                         "name": "point_heel",
                         "matid": 21,
                         "type": 1,
-                        "value": -0.00184
+                        "value": 0.00284
                     },
                     {
                         "name": "point_toe",
