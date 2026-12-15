@@ -53,43 +53,55 @@ void ProblemData::ReadJson(std::string file)
     if (input.find("WellboreData") == input.end())
         DebugStop();
     auto readWellbore = [&](const json &wellboreJson) {
-        WellboreData wellbore;
-        if (wellboreJson.find("name") == wellboreJson.end())
-            DebugStop();
-        wellbore.name = wellboreJson["name"];
-        if (wellboreJson.find("matid") == wellboreJson.end())
-            DebugStop();
-        wellbore.matid = wellboreJson["matid"];
-        if (wellboreJson.find("matidSurf") == wellboreJson.end())
-            DebugStop();
-        wellbore.matidSurf = wellboreJson["matidSurf"];
-        if (wellboreJson.find("matidToeSurf") == wellboreJson.end())
-            DebugStop();
-        wellbore.matidToeSurf = wellboreJson["matidToeSurf"];
-        if (wellboreJson.find("matidHeelSurf") == wellboreJson.end())
-            DebugStop();
-        wellbore.matidHeelSurf = wellboreJson["matidHeelSurf"];
-        if (wellboreJson.find("radius") == wellboreJson.end())
-            DebugStop();
-        wellbore.radius = wellboreJson["radius"];
-        if (wellboreJson.find("length") == wellboreJson.end())
-            DebugStop();
-        wellbore.length = wellboreJson["length"];
-        if (wellboreJson.find("eccentricity") == wellboreJson.end())
-            DebugStop();
-        const json &eccentricity = wellboreJson["eccentricity"];
-        if (!eccentricity.is_array() || eccentricity.size() != 3)
-            DebugStop();
-        wellbore.eccentricity.Resize(3);
-        for (int i = 0; i < 3; i++)
+        // WellboreData wellbore;
+          
+        for (const auto &[index, wellboreList] : wellboreJson.items())
+    {
+        for (const auto &wellboreData : wellboreList)
         {
-            if (eccentricity[i].is_null())
-                DebugStop();
-            wellbore.eccentricity[i] = eccentricity[i];
-        }
-        if (wellboreJson.find("BCs") == wellboreJson.end())
+            WellboreData wellbore;
+    
+        if (wellboreData.find("name") == wellboreData.end())
             DebugStop();
-        const json &bcs = wellboreJson["BCs"];
+        wellbore.name = wellboreData["name"];
+        if (wellboreData.find("matid") == wellboreData.end())
+            DebugStop();
+        wellbore.matid = wellboreData["matid"];
+        if (wellboreData.find("matidSurf") == wellboreData.end())
+            DebugStop();
+        wellbore.matidSurf = wellboreData["matidSurf"];
+        if (wellboreData.find("matidToeSurf") == wellboreData.end())
+            DebugStop();
+        wellbore.matidToeSurf = wellboreData["matidToeSurf"];
+        if (wellboreData.find("matidHeelSurf") == wellboreData.end())
+            DebugStop();
+        wellbore.matidHeelSurf = wellboreData["matidHeelSurf"];
+        if (wellboreData.find("radius") == wellboreData.end())
+            DebugStop();
+        wellbore.radius = wellboreData["radius"];
+        if (wellboreData.find("length") == wellboreData.end())
+            DebugStop();
+        wellbore.length = wellboreData["length"];
+        if (wellboreData.find("eccentricity") == wellboreData.end())
+            DebugStop();
+        const json &eccentricity = wellboreData["eccentricity"];
+        // if (!eccentricity.is_array() || eccentricity.size() != 3)
+        if (eccentricity.is_number_float())
+            
+            // eccentricity.push(0);
+            // DebugStop();
+            // wellbore.eccentricity.Resize(3);
+        // for (int i = 0; i < 3; i++)
+        // {
+        //     if (eccentricity[i].is_null())
+        //         DebugStop();
+        //     wellbore.eccentricity[i] = eccentricity[i];
+        // }
+        wellbore.eccentricity = {0.0f, 0.0f, eccentricity};
+
+        if (wellboreData.find("BCs") == wellboreData.end())
+            DebugStop();
+        const json &bcs = wellboreData["BCs"];
         if (!bcs.is_array())
             DebugStop();
         for (int i = 0; i < bcs.size(); i++)
@@ -108,9 +120,14 @@ void ProblemData::ReadJson(std::string file)
                 DebugStop();
             bcpair.second.value = bcs[i]["value"];
             wellbore.BCs.insert(bcpair);
+            return wellbore;
         }
+        
         m_Wellbore.push_back(wellbore);
+    }
+    }
     };
+    readWellbore(input["WellboreData"]);
     const json &wellboreData = input["WellboreData"];
     m_Wellbore.Resize(0);
     if (wellboreData.is_array())
@@ -166,12 +183,25 @@ void ProblemData::ReadJson(std::string file)
     if (reservoir.find("height") == reservoir.end())
         DebugStop();
     m_Reservoir.height = reservoir["height"];
-    if (reservoir.find("width") == reservoir.end())
-        DebugStop();
-    m_Reservoir.width = reservoir["width"];
-    if (reservoir.find("length") == reservoir.end())
-        DebugStop();
-    m_Reservoir.length = reservoir["length"];
+    if(reservoir.find("shape") == reservoir.end())
+        {
+        // DebugStop();
+        json shapev = reservoir["Shape"];
+        for(int i =0; i < shapev.size(); i++)
+        {
+            if (reservoir.find("width") == reservoir.end())
+                DebugStop();
+            m_Reservoir.width = reservoir["width"];
+            if (reservoir.find("length") == reservoir.end())
+                DebugStop();
+            m_Reservoir.length = reservoir["length"];
+        }
+    };
+    if(reservoir.find("reservoir_points") == reservoir.end())
+    {
+        m_Reservoir.width = 0.0;
+        m_Reservoir.length = 0.0;
+    }
     if (reservoir.find("BCs") == reservoir.end())
         DebugStop();
     json bcsres = reservoir["BCs"];

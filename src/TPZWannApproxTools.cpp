@@ -16,7 +16,7 @@ TPZMultiphysicsCompMesh *TPZWannApproxTools::CreateMixedCompMesh(TPZGeoMesh *gme
   const int dim = gmesh->Dimension();
 
   TPZHDivApproxCreator hdivCreator(gmesh);
-  hdivCreator.SetProbType(ProblemType::EDarcy);
+  hdivCreator.ProbType() = ProblemType::EDarcy;
   hdivCreator.SetDefaultOrder(SimData->m_Numerics.reservoirPorder);
   hdivCreator.SetShouldCondense(false); // TODO: use Fast condensed elements for future implementations
 

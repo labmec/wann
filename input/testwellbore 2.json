@@ -1,0 +1,200 @@
+{
+    "MeshData": {
+        "file": "TestWellbore.msh",
+        "customRefinement": 0,
+        "NumUniformRef": 0,
+        "NumDirRef": 0,
+        "ToCylindrical": 0
+    },
+    "DefaultWellboreData": {
+        "name": "default",
+        "pOrder": 1,
+
+        "mesh": {
+            "d_div": 4,
+            "d_prog": 1.0,
+            "w_bump": 1.0
+        }
+    },
+    "DefaultReservoirData": {
+        "name": "default",
+        "matid": 1,
+        "format": "box",
+        "perm": 1e-12,
+        "porosity": 1.0,
+        "pOrder": 1,
+        "layers": 3,
+        "hyz_div": 3,
+        "BCs": [
+            {
+                "name": "surface_farfield",
+                "matid": 5,
+                "type": 0,
+                "value": 0.0
+            },
+            {
+                "name": "surface_cap_rock",
+                "matid": 6,
+                "type": 1,
+                "value": 0.0
+            }
+        ]
+    },
+    "WellboreData": {
+        "index_1": [
+            {
+                "name": "curve_wellbore_1",
+                "matid": 11,
+                "matidSurf": 14,
+                "matidToeSurf": 15,
+                "matidHeelSurf": 16,
+                "matidBox": 17,
+                "pOrder": 2,
+                "radius": 0.5,
+                "length": 150,
+                "eccentricity": 0.4,
+                "rotation": 0.0,
+                "coords": [
+                    0.0,
+                    20.0
+                ],  
+                "layer": [
+                    2
+                ],
+                "BCs": [
+                    {
+                        "name": "point_heel",
+                        "matid": 12,
+                        "type": 1,
+                        "value": -0.00184
+                    },
+                    {
+                        "name": "point_toe",
+                        "matid": 13,
+                        "type": 1,
+                        "value": 0.0
+                    }
+                ],
+
+                "mesh": {
+                    "d_div": 5,
+                    "d_prog": 1.0,
+                    "w_div": 10,
+                    "w_bump": 0.8
+                }
+            }
+        ],
+        "index_2": [
+            {
+                "name": "curve_wellbore_2",
+                "matid": 20,
+                "matidSurf": 23,
+                "matidToeSurf": 24,
+                "matidHeelSurf": 25,
+                "matidBox": 26,
+                "pOrder": 2,
+                "radius": 0.5,
+                "length": 90,
+                "rotation": 0.0,
+                "eccentricity": 0.0,
+                
+                "coords": [
+                    0.0,
+                    -38.0
+                ],
+                "layer": [
+                    1
+                ],
+                "BCs": [
+                    {
+                        "name": "point_heel",
+                        "matid": 21,
+                        "type": 1,
+                        "value": -0.00184
+                    },
+                    {
+                        "name": "point_toe",
+                        "matid": 22,
+                        "type": 1,
+                        "value": 0.0
+                    }
+                ],
+
+                "mesh": {
+                    "d_div": 5,
+                    "d_prog": 1.0,
+                    "w_div": 10,
+                    "w_bump": 0.3
+                }
+            }
+        ]
+    },
+    "ReservoirData": {
+        "name": "volume_reservoir",
+        "matid": 1,
+        "perm": [8.38885e-12, 8.38885e-12, 1.48038e-12],
+        "porosity": 1.0,
+        "pOrder": 1,
+        "height": 10,
+        "layers": 2,
+        "hyz_div": 3,
+        "shape": {
+            "type": "rectangle",
+            "length": 400.0,
+            "width": 140.0
+        },
+        "reservoir_points": [
+            [
+                -250.0,
+                -100.0
+            ],
+            [
+                250.0,
+                -100.0
+            ],
+            [
+                250.0,
+                100.0
+            ],
+            [
+                -250.0,
+                100.0
+            ]
+        ],
+        "BCs": [
+            {
+                "name": "surface_farfield",
+                "matid": 5,
+                "type": 0,
+                "value": 0.0
+            },
+            {
+                "name": "surface_cap_rock",
+                "matid": 6,
+                "type": 1,
+                "value": 0.0
+            }
+ 
+        ]
+    },
+    "FluidData": {
+        "name": "oil",
+        "viscosity": 0.001,
+        "density": 784.9
+    },
+    "PostProcData": {
+        "wellbore_vtk": "WannWell",
+        "reservoir_vtk": "WannReservoir",
+        "training_data": "training_data.txt",
+        "vtk_resolution": 0,
+        "training_resolution": 10,
+        "nthreads": 4,
+        "verbosityLevel": 1
+    },
+    "NumericsData": {
+        "nthreads": 0,
+        "maxIterations": 10,
+        "res_tol": 1e-06,
+        "corr_tol": 1e-06
+    }
+}
