@@ -1,6 +1,6 @@
 {
     "MeshData": {
-        "file": "TestWellbore.msh",
+        "file": "TestWellbore 2.msh",
         "customRefinement": 0,
         "NumUniformRef": 0,
         "NumDirRef": 0,
@@ -110,7 +110,7 @@
                         "name": "point_heel",
                         "matid": 21,
                         "type": 1,
-                        "value": 0.00284
+                        "value": -0.00284
                     },
                     {
                         "name": "point_toe",

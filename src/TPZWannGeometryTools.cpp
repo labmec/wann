@@ -7,6 +7,9 @@
 #include "TPZWannGeometryTools.h"
 #include "TPZRefPatternTools.h"
 #include <cmath>
+#include <string>
+#include <ProblemData.h>
+
 
 TPZGeoMesh* TPZWannGeometryTools::CreateGeoMesh(ProblemData* simData) {
 
@@ -58,7 +61,9 @@ TPZGeoMesh* TPZWannGeometryTools::CreateGeoMesh(ProblemData* simData) {
   }
 
   if (simData->m_PostProc.verbosityLevel > 0) {
-    std::ofstream out("gmeshWannFinal.vtk");
+    std::stringstream gmshfinal;
+    gmshfinal << simData->m_Mesh.file << "Final.vtk";
+    std::ofstream out(gmshfinal.str());
     TPZVTKGeoMesh::PrintGMeshVTK(gmesh, out);
   }
 
@@ -88,8 +93,14 @@ TPZGeoMesh* TPZWannGeometryTools::ReadMeshFromGmsh(ProblemData* simData){
     }
 
     if (simData->m_PostProc.verbosityLevel > 0) {
-      std::ofstream out("gmeshWannOrig.vtk");
+      std::stringstream gmshwann;
+      gmshwann 
+      << file.substr(0, file.find(' ')) << "Orig.vtk";
+      // extern std::string jsonfile;
+      // std::cout << file.jsonfile ;
+      std::ofstream out(gmshwann.str());
       TPZVTKGeoMesh::PrintGMeshVTK(gmesh, out);
+
     }
   }
   return gmesh;

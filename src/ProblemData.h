@@ -19,6 +19,12 @@
  * adds impermeable well end surfaces, and applies pressure scaling in place.
  * Constructing this object alone does not initialize all simulation fields.
  */
+
+struct InputJson
+{
+  std::string jsonfile = "testwellbore 2.json";
+};
+
 class ProblemData
 {
   /**
@@ -125,6 +131,7 @@ class ProblemData
     REAL corr_tol;
   };
 
+
 public:
   using json = nlohmann::json; // declaration of json class
 
@@ -148,6 +155,7 @@ public:
   int EPressureInterface = -1; // material ID for the pressure interface elements
   int EHDivBoundInterface = -1; // material ID for the HDiv boundary interface elements
 
+
 public:
   /**
    * @brief Construct an object; configure simulation/material data before use.
@@ -166,6 +174,8 @@ public:
    * @brief Assign configuration using the existing base/member copy semantics.
    */
   ProblemData& operator=(const ProblemData&) = default;
+
+  InputJson j_file;
 
   /**
    * @brief Read configuration, derive coupling IDs/BCs, and scale physical data.

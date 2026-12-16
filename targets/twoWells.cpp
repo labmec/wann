@@ -7,25 +7,30 @@
 #include "TPZWannApproxTools.h"
 #include "TPZWannPostProcTools.h"
 #include "TPZWannAnalysis.h"
+#include <string>
+#include "ProblemData.h"
 
 int main(int argc, char *argv[]) {
 
   // std::string jsonfile = "testwellbore 2.json";
-  std::string jsonfile = "testwellbore 2.json";
+  InputJson file;
+  file.jsonfile = "testwellbore 2.json";
+
+  // std::string jsonfile = "mickeyWell.json";
 
   if (argc > 2) {
     std::cout << argv[0] << " being called with too many arguments." << std::endl;
     DebugStop();
   } else if (argc == 2) {
-    jsonfile = argv[1];
+    file.jsonfile = argv[1];
   }
 
-  if (jsonfile.find(".json") == std::string::npos) {
-    jsonfile += ".json";
+  if (file.jsonfile.find(".json") == std::string::npos) {
+    file.jsonfile += ".json";
   }
 
   std::cout << "\n--------- Starting simulation ---------" << std::endl;
-  std::cout << "Using json file: " << jsonfile << std::endl;
+  std::cout << "Using json file: " << file.jsonfile << std::endl;
 
 #ifdef PZ_LOG
   TPZLogger::InitializePZLOG();
@@ -33,10 +38,16 @@ int main(int argc, char *argv[]) {
 
   // Problem data
   ProblemData SimData;  
-  SimData.ReadJson(jsonfile);
+  SimData.ReadJson(file.jsonfile);
 
   // Read and prepare the geometric mesh.
   TPZGeoMesh* gmesh = TPZWannGeometryTools::CreateGeoMesh(&SimData);
+  std::stringstream gmshfinal;
+  
+  gmshfinal 
+  <<
+  file.jsonfile.substr(0, file.jsonfile.find(' ')) << "Final.vtk";
+
   std::ofstream out("gmeshWannFinal.vtk");
   TPZVTKGeoMesh::PrintGMeshVTK(gmesh, out);
 
